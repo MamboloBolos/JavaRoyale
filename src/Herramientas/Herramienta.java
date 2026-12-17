@@ -1,3 +1,5 @@
+package herramientas;
+
 public abstract class Herramienta{
     private final String nombre;
     private final String descripcion;
@@ -14,6 +16,8 @@ public abstract class Herramienta{
     public String getDescripcion(){
         return descripcion;
     }
+
+    @Override
 
     public String toString(){
         return nombre +", " + descripcion;

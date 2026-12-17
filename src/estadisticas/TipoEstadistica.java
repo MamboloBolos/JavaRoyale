@@ -1,3 +1,5 @@
+package estadisticas;
+
 public enum TipoEstadistica{
     VIDA,
     DAÑO,
