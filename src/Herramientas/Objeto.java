@@ -7,8 +7,8 @@ import java.util.Arrays;
 public class Objeto extends Herramienta{
     private Modificacion[] estadisticas = new Modificacion[3];
 
-    public Objeto(String nombre, String descripcion, Modificacion[] estadisticas){
-        super(nombre,descripcion);
+    public Objeto(String nombre, String descripcion, Modificacion[] estadisticas, int coste){
+        super(nombre,descripcion,coste);
         this.estadisticas = estadisticas;
     }
 
