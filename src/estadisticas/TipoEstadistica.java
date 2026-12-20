@@ -2,6 +2,7 @@ package estadisticas;
 
 public enum TipoEstadistica{
     VIDA,
+    VIDA_PORCENTUAL,
     DAÑO,
     DAÑO_PORCENTUAL,
     ARMADURA,

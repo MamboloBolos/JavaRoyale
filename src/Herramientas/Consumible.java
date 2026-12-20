@@ -13,6 +13,11 @@ public class Consumible extends Herramienta{
         this.estadistica = estadistica;
     }
 
+    public Consumible(){
+        super(null,null,0);
+        this.estadistica = null;
+    }
+
     public Modificacion getEstadistica(){
         return estadistica;
     }

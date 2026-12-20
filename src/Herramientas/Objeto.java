@@ -1,7 +1,6 @@
 package herramientas;
 
 import estadisticas.Modificacion;
-import estadisticas.TipoEstadistica;
 import java.util.Arrays;
 
 public class Objeto extends Herramienta{
@@ -10,6 +9,10 @@ public class Objeto extends Herramienta{
     public Objeto(String nombre, String descripcion, Modificacion[] estadisticas, int coste){
         super(nombre,descripcion,coste);
         this.estadisticas = estadisticas;
+    }
+
+    public Objeto(){
+        super(null,null,0);
     }
 
     public Modificacion[] getEstadisticas(){
