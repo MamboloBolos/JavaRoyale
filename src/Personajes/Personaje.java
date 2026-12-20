@@ -3,6 +3,7 @@ package personajes;
 import estadisticas.Modificacion;
 import estadisticas.TipoEstadistica;
 import herramientas.Objeto;
+import inventario.Inventario;
 
 public class Personaje{
     private final String nombre;
@@ -18,6 +19,9 @@ public class Personaje{
     private float velocidad;
     private float velocidad_porcentual;
     private float escudo;
+    private float porcentaje_veneno;
+    private int rondas_veneno;
+    private Inventario inventario = new Inventario();
 
     public Personaje(String nombre, int oro, float vida, float daño, float armadura, float robo_vida, float velocidad){
         this.nombre = nombre;
@@ -33,6 +37,8 @@ public class Personaje{
         this.velocidad_porcentual = 0;
         this.escudo = 0;
         this.vida_maxima = vida;
+        this.porcentaje_veneno = 0;
+        this.rondas_veneno = 0;
     }
 
     public String getNombre() {
@@ -85,6 +91,10 @@ public class Personaje{
 
     public float getEscudo() {
         return escudo;
+    }
+
+    public Inventario getInventario() {
+        return inventario;
     }
 
     public void restaurarVida() {
@@ -219,6 +229,52 @@ public class Personaje{
                 }
             }
         }
+    }
+
+    public void recibirDañoVerdadero(float daño) {
+        if (daño <= 0) {
+            return;
+        }
+
+        if (escudo >= daño) {
+            escudo -= daño;
+            return;
+        }
+
+        daño -= escudo;
+        escudo = 0;
+
+        vida -= daño;
+
+        if (vida < 0) {
+            vida = 0;
+        }
+    }
+
+    public void aplicarVeneno(float porcentaje, int duracion) {
+        this.porcentaje_veneno = porcentaje;
+        this.rondas_veneno = duracion;
+    }
+
+    public void procesarVeneno() {
+        if (rondas_veneno > 0 && estaVivo()) {
+
+            float dañoVeneno = vida * porcentaje_veneno / 100;
+
+            recibirDañoVerdadero(dañoVeneno);
+
+            rondas_veneno--;
+        }
+    }
+
+    public void generarEscudo(float cantidad) {
+        if (cantidad > 0) {
+            escudo += cantidad;
+        }
+    }
+
+    public void modificarVelocidad(float multiplicador) {
+        velocidad *= multiplicador;
     }
 
     @Override

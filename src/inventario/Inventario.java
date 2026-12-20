@@ -54,4 +54,37 @@ public class Inventario {
         }
         return false;
     }
+    public Herramienta extraerHerramientaAleatoria() {
+        int cantidad = 0;
+
+        // Contamos las posiciones ocupadas
+        for (Herramienta herramienta : inventario) {
+            if (herramienta != null) {
+                cantidad++;
+            }
+        }
+
+        // Si está vacío, no hay nada que robar
+        if (cantidad == 0) {
+            return null;
+        }
+
+        // Elegimos una posición ocupada aleatoriamente
+        int seleccion = (int) (Math.random() * cantidad);
+
+        for (int i = 0; i < inventario.length; i++) {
+            if (inventario[i] != null) {
+
+                if (seleccion == 0) {
+                    Herramienta robada = inventario[i];
+                    inventario[i] = null;
+                    return robada;
+                }
+
+                seleccion--;
+            }
+        }
+
+        return null;
+    }
 }
